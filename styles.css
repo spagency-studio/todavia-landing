@@ -417,3 +417,27 @@ a { color: var(--cta); text-underline-offset: .18em; }
 
 /* Cifras alineadas en todo el sitio (la abreviatura font las reinicia; :not(#_) da prioridad sin !important) */
 body *:not(#_) { font-variant-numeric: lining-nums; }
+
+/* ---------- Black Friday (se oculta solo después del 30/11, ver script.js) ---------- */
+[hidden] { display: none !important; }
+.bf-bar {
+  margin: 0; padding: .6rem var(--gutter);
+  background: var(--tinta); color: var(--papel);
+  font: 500 .72rem/1.4 var(--sans); letter-spacing: .2em; text-transform: uppercase;
+  text-align: center;
+}
+.bf-bar strong { font-weight: 600; color: #F4B79E; }
+.bf-bar s { text-decoration-color: #F4B79E; text-decoration-thickness: 1.5px; }
+.bf-bar-price { letter-spacing: .08em; text-transform: none; font-size: .82rem; }
+.launch-bf { background: var(--tinta); color: var(--papel); letter-spacing: .18em; text-transform: uppercase; }
+.bf-tag {
+  display: inline-block; vertical-align: middle; margin: 0 .5rem 0 .4rem;
+  background: var(--cta); color: #fff;
+  font: 600 .8rem/1 var(--sans); letter-spacing: .04em;
+  padding: .35rem .55rem; border-radius: 999px;
+}
+.microcopy-bf { color: var(--cta); font-weight: 500; }
+@media (max-width: 559px) {
+  .bf-bar-dot { display: none; }
+  .bf-bar-price { display: block; margin-top: .15rem; }
+}

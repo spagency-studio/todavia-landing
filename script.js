@@ -8,6 +8,8 @@
   var REGULAR_PRICE = 10;
   // El lanzamiento termina al final del 31/12/2026 (hora de Ciudad de México, la más occidental de las grandes ciudades de la región).
   var LAUNCH_ENDS = new Date('2027-01-01T06:00:00Z');
+  // Black Friday: se muestra hasta el final del lunes 30/11/2026 (hora de Ciudad de México). Después vuelve solo el texto de lanzamiento.
+  var BF_ENDS = new Date('2026-12-01T06:00:00Z');
   // =====================================================
 
   var hasCheckout = /^https?:\/\//.test(CHECKOUT_URL);
@@ -15,6 +17,13 @@
   var price = launchActive ? LAUNCH_PRICE : REGULAR_PRICE;
   var fmt = new Intl.NumberFormat('es', { minimumFractionDigits: Number.isInteger(price) ? 0 : 2, maximumFractionDigits: 2 });
   var label = 'USD ' + fmt.format(price);
+
+  // Black Friday según la fecha
+  var bfActive = Date.now() < BF_ENDS.getTime();
+  if (!bfActive) {
+    document.querySelectorAll('[data-bf]').forEach(function (el) { el.hidden = true; });
+    document.querySelectorAll('[data-bf-off]').forEach(function (el) { el.hidden = false; });
+  }
 
   // Precio real según la fecha (sin contadores falsos)
   if (!launchActive) {
