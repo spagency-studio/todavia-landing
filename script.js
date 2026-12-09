@@ -4,32 +4,28 @@
 
   // ====== CONFIGURACIÓN: edita solo estas líneas ======
   var CHECKOUT_URL = 'https://pay.hotmart.com/E108516743S?off=3mddami5';  // link de pago de Hotmart (oferta 3mddami5)
-  var LAUNCH_PRICE = 5;
-  var REGULAR_PRICE = 10;
-  // El lanzamiento termina al final del 31/12/2026 (hora de Ciudad de México, la más occidental de las grandes ciudades de la región).
-  var LAUNCH_ENDS = new Date('2027-01-01T06:00:00Z');
-  // Black Friday: se muestra hasta el final del lunes 30/11/2026 (hora de Ciudad de México). Después vuelve solo el texto de lanzamiento.
-  var BF_ENDS = new Date('2026-12-01T06:00:00Z');
+  // El precio de la página es el mismo que cobra Hotmart. Si cambia en Hotmart, cámbialo aquí y en el HTML.
+  var price = 5;
+  // Comienzo de 2027 en Ciudad de México (la más occidental de las grandes ciudades de la región).
+  var YEAR_STARTS = new Date('2027-01-01T06:00:00Z');
   // =====================================================
 
   var hasCheckout = /^https?:\/\//.test(CHECKOUT_URL);
-  var launchActive = Date.now() < LAUNCH_ENDS.getTime();
-  var price = launchActive ? LAUNCH_PRICE : REGULAR_PRICE;
-  var fmt = new Intl.NumberFormat('es', { minimumFractionDigits: Number.isInteger(price) ? 0 : 2, maximumFractionDigits: 2 });
-  var label = 'USD ' + fmt.format(price);
 
-  // Black Friday según la fecha
-  var bfActive = Date.now() < BF_ENDS.getTime();
-  if (!bfActive) {
-    document.querySelectorAll('[data-bf]').forEach(function (el) { el.hidden = true; });
-    document.querySelectorAll('[data-bf-off]').forEach(function (el) { el.hidden = false; });
+  // Días reales que faltan para 2027 (fecha del calendario, no un contador de oferta)
+  var daysEl = document.querySelector('[data-days]');
+  if (daysEl) {
+    var days = Math.ceil((YEAR_STARTS.getTime() - Date.now()) / 86400000);
+    if (days > 1) daysEl.textContent = 'Faltan ' + days + ' días para 2027';
+    else if (days === 1) daysEl.textContent = 'Mañana empieza 2027';
+    else daysEl.textContent = '2027 ya empezó: todavía estás a tiempo';
   }
 
-  // Precio real según la fecha (sin contadores falsos)
-  if (!launchActive) {
-    document.querySelectorAll('[data-price], [data-price-big]').forEach(function (el) { el.textContent = label; });
-    document.querySelectorAll('[data-launch], [data-after]').forEach(function (el) { el.hidden = true; });
-  }
+  // Los enlaces a una pregunta frecuente la abren
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    var target = document.getElementById(a.getAttribute('href').slice(1));
+    if (target && target.tagName === 'DETAILS') a.addEventListener('click', function () { target.open = true; });
+  });
 
   // Todos los botones de compra van directo al pago de Hotmart y envían InitiateCheckout al Píxel de Meta.
   // El link ya está escrito en el HTML (funciona aunque este script no cargue); aquí solo se suman los datos de campaña.
