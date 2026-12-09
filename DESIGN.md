@@ -23,6 +23,6 @@
 
 **Responsive:** mobile-first. En 390 px el hero muestra frase, subtítulo y CTA sin scroll, con el mockup asomando debajo. Desde 960 px: dos columnas (texto 7/12, mockup 5/12 desbordando a la derecha). CTA fijo inferior solo en móvil, tras salir del hero y oculto cuando la caja de oferta está en pantalla.
 
-**Estados:** foco visible en todo control; FAQ con `<details>`; precio fijo igual al de Hotmart, sin precio tachado ni descuento salvo que se haya cobrado de verdad; la barra superior muestra los días reales que faltan para 2027 (fecha del calendario, no un contador de oferta). Garantía de 7 días de Hotmart en la caja de oferta y en la FAQ.
+**Estados:** foco visible en todo control; FAQ con `<details>`; precio fijo igual al de Hotmart, sin precio tachado ni descuento salvo que se haya cobrado de verdad; la barra superior muestra los días reales que faltan para 2027 (fecha del calendario, no un contador de oferta).
 
 **Condición de terminado:** capturas a 390 y 1440 px revisadas; todos los CTA llevan al checkout y disparan `InitiateCheckout`; un solo H1; contraste AA; sin errores de consola.
